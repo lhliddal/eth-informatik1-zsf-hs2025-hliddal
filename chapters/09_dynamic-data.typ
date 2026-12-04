@@ -1,5 +1,7 @@
 #import "@local/zsf:0.1.0": *
 
+#newcol()
+
 = DYNAMIC DATA <ch:dynamic-data>
 
 == Pointer-Arithmetik <sec:pointer-arithmetic>
@@ -83,6 +85,8 @@ int getX() const;
 - Heap: new/delete. Manuell.
 - Global/Static: Feste Adresse. Lebt immer.
 - Code: Instruktionen (read-only).
+
+#newcol()
 
 == Beziehung Arrays/Pointer
 

@@ -16,5 +16,6 @@ make check
 
 ## Lizenz
 
-Der Lizenzstand der Fachinhalte und die separaten Lizenzen der enthaltenen
-Abhängigkeiten sind in [LICENSE](LICENSE) beschrieben.
+Die eigenen Beiträge von Loris Hliddal stehen unter CC BY-SA 4.0.
+Beiträge Dritter, das Typst-Template und die Schriften behalten ihre
+jeweiligen Rechte und Lizenzen. Details stehen in [LICENSE](LICENSE).

@@ -199,16 +199,18 @@
 
     // Dritte Fassung: der Titel als leichte Zeile ÜBER der Box.
     if weight == "caption" and titled {
-      block(above: c.space.s, below: 0pt, {
-        // Eine Beschriftung, keine Überschrift: schlicht, in der Grundfarbe.
-        set text(size: c.font-size.body)
-        title
-        if tag != none {
-          h(1fr)
-          text(size: c.font-size.tag, style: "italic", tag)
-        }
+      block(breakable: is-breakable, width: 100%, above: c.space.s, below: c.space.s, {
+        block(sticky: true, above: 0pt, below: 0pt, {
+          // Eine Beschriftung, keine Überschrift: schlicht, in der Grundfarbe.
+          set text(size: c.font-size.body)
+          title
+          if tag != none {
+            h(1fr)
+            text(size: c.font-size.tag, style: "italic", tag)
+          }
+        })
+        block(above: c.space.xs, shell)
       })
-      block(above: c.space.xs, shell)
     } else {
       shell
     }

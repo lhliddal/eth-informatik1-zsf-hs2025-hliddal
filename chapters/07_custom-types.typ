@@ -113,7 +113,11 @@ public:
 
   // 1. Konstruktoren
   our_list() : head(nullptr) {}
+```
+]
 
+#code[
+```cpp
   // 2. Destruktor (Teil der Rule-of-Three)
   ~our_list() {
     lnode* current = head;
@@ -124,7 +128,11 @@ public:
     }
     head = nullptr;
   }
+```
+]
 
+#code[
+```cpp
   // 3. Copy Constructor (Tiefe Kopie)
   our_list(const our_list& other) {
     if (other.head == nullptr) {
@@ -151,7 +159,11 @@ public:
     }
     return *this;
   }
+```
+]
 
+#code[
+```cpp
   // 5. Funktionalitäten: push_back
   void push_back(int v) {
     if (this->head == nullptr) {
@@ -164,7 +176,11 @@ public:
        node->next = new lnode(v);
     }
   }
+```
+]
 
+#code[
+```cpp
   // 6. Funktionalitäten: pop_back
   void pop_back() {
     assert(this->head != nullptr);
@@ -197,7 +213,11 @@ public:
        return this->node != other.node;
     }
   };
+```
+]
 
+#code[
+```cpp
   // 8. Iterator-Methoden
   iterator begin() { return iterator(this->head); }
   iterator end() { return iterator(nullptr); }

@@ -37,8 +37,6 @@
 #include "chapters/13_errors.typ"
 #include "chapters/14_collections.typ"
 
-#include "chapters/99_closing.typ"
-
 #pagebreak(weak: true)
 #include "chapters/90_ascii.typ"
 
@@ -46,3 +44,5 @@
   front("Stichwortverzeichnis", short: "Reg")
   make-index()
 }
+
+#include "chapters/99_closing.typ"

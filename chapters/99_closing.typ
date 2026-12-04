@@ -1,13 +1,28 @@
 #import "@local/zsf:0.1.0": *
 
-= SCHLUSSWORT <ch:schlusswort>
+#front("Schlusswort", anchor: <ch:schlusswort>)
 
-Ich wünsche allen viel Erfolg bei der Prüfung!
+#panel(weight: "quiet")[
+  Ich wünsche allen viel Erfolg bei der Prüfung!
 
-#lbl[Hinweis:] Diese Zusammenfassung basiert auf mehreren bestehenden Zusammenfassungen, wurde jedoch eigenständig überarbeitet, gekürzt und ergänzt mit Fokus auf Prüfungsrelevanz.
+  #gap("s")
 
-#lbl[Info zum Umfang:] An der Prüfung sind insgesamt *8 Seiten* erlaubt. Diese Zusammenfassung umfasst bewusst nur *6 Seiten*, sodass noch *2 Seiten* Platz für individuelle Ergänzungen bleiben.
+  #lbl[Hinweis:] Diese Zusammenfassung basiert auf mehreren bestehenden Zusammenfassungen, wurde jedoch eigenständig überarbeitet, gekürzt und ergänzt mit Fokus auf Prüfungsrelevanz.
 
-Dieses Dokument darf sehr gerne als Grundlage für eigene Überarbeitungen dienen. Bei Fragen, Vorschlägen zu Ergänzungen oder wenn der Latex-Quellcode gewünscht ist, gerne eine E-Mail an: #link("mailto:lhliddal@student.ethz.ch")[lhliddal\@student.ethz.ch]
+  #gap("s")
 
-Alle Angaben in dieser Zusammenfassung sind ohne Gewähr. Der Autor übernimmt keine Haftung für Fehler oder Unvollständigkeiten. Die Verwendung dieses Dokuments erfolgt auf eigene Gefahr.
+  #lbl[Info zum Umfang:] An der Prüfung sind insgesamt *8 Seiten* erlaubt. Diese Zusammenfassung umfasst bewusst nur *6 Seiten*, sodass noch #box[*2 Seiten*] Platz für individuelle Ergänzungen bleiben.
+
+  #gap("s")
+
+  Dieses Dokument darf sehr gerne als Grundlage für eigene Überarbeitungen dienen. Bei Fragen, Vorschlägen zu Ergänzungen oder wenn der LaTeX-Quellcode gewünscht ist, gerne eine E-Mail an: \
+  #box[#link("mailto:lhliddal@student.ethz.ch")[lhliddal\@student.ethz.ch]]
+
+  #gap("s")
+
+  Alle Angaben in dieser Zusammenfassung sind ohne Gewähr. Der Autor übernimmt keine Haftung für Fehler oder Unvollständigkeiten. Die Verwendung dieses Dokuments erfolgt auf eigene Gefahr.
+
+  #sep()
+  #lbl[Aktuelle Version & Hliddal Template:] \
+  #link("https://garcon-studios.ch/zsf")[garcon-studios.ch/zsf]
+]

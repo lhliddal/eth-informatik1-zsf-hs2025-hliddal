@@ -1,5 +1,7 @@
 #import "@local/zsf:0.1.0": *
 
+#newcol()
+
 = STL ALGORITHMS & TOOLS (PVK) <ch:stl-algorithms>
 #idx("STL-Algorithmen")
 
@@ -91,7 +93,7 @@ c.erase(rem, end);
 ```
 ]
 
-#code(weight: "caption")[Container-spezifische Werkzeuge][
+#code(weight: "caption", breakable: true)[Container-spezifische Werkzeuge][
 ```cpp
 // Zugriff mit Bounds-Check; wirft Exception bei
 // ungültigem Index

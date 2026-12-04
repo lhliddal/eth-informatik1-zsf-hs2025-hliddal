@@ -1,6 +1,6 @@
 #import "@local/zsf:0.1.0": *
 
-#front("Binary/Decimal/Hexadecimal/ASCII Character Conversion Chart", short: "ASCII", anchor: <ch:ascii>)
+#front("Binär, Dezimal, Hex und ASCII", short: "ASCII", anchor: <ch:ascii>)
 
 #idx("ASCII")
 #let control = (
