@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "engine": "typst",
+  "typstVersion": "0.15.1",
+  "package": {
+    "name": "zsf",
+    "version": "0.1.0",
+    "path": "vendor/packages/local/zsf/0.1.0",
+    "sourceRepository": "lhliddal/zsf-template-typst-hliddal",
+    "localSourceCommit": "c922a5fdd9ebca52c67d4c02c54b31c8913b9a4e",
+    "localSourceNote": "Basis-Commit des lokalen Typst-Templates. Massgeblich für diesen Snapshot sind die enthaltenen Dateien und Prüfsummen. lib.typ, src/blocks.typ und src/tables.typ enthalten lokale Änderungen gegenüber dem Basis-Commit; Lizenzdateien sind enthalten.",
+    "localSourceContentSha256": "88e87a253f918bad3a2e2cbcd4e7296d0afd4dec4fc5826aa4ad18f59246407f",
+    "files": {
+      "LICENSE": "1c7e8d864a1d626e5eafe4b72600a4c57213be9bb8edd09c25f83771a19753ba",
+      "fonts/Carlito-Bold-LICENSE.txt": "3ed96b241ab0b8d48f784c5034eae54ff93101be2e89a46b242def94842b4757",
+      "fonts/Carlito-Bold.ttf": "0f62ab34ad5d079a0a28fac01bcf7c7a724a4db4d6cb99cab9cabff382fbb80f",
+      "fonts/Carlito-BoldItalic-LICENSE.txt": "3ed96b241ab0b8d48f784c5034eae54ff93101be2e89a46b242def94842b4757",
+      "fonts/Carlito-BoldItalic.ttf": "380764b6898d7b73ceae6384b2958b196d2a0428962ef3adf138d27947228666",
+      "fonts/Carlito-Italic-LICENSE.txt": "3ed96b241ab0b8d48f784c5034eae54ff93101be2e89a46b242def94842b4757",
+      "fonts/Carlito-Italic.ttf": "718a0663864d37a4868220a19b9668a5fe10a46197f6df367b4c2c30c04c026c",
+      "fonts/Carlito-Regular-LICENSE.txt": "3ed96b241ab0b8d48f784c5034eae54ff93101be2e89a46b242def94842b4757",
+      "fonts/Carlito-Regular.ttf": "b4ff23ba370cc95a3c349336b73f9c28514a1371210f89832efc85c4b1ea7131",
+      "fonts/GUST-FONT-LICENSE.txt": "49ea6cb9257bbee0a3979c48a774cd221550ac1c20c95549efe45fc99cc18050",
+      "fonts/NewCMSansMath-Regular.otf": "fa7d51ada8095becb75fd61a855926fdcbf73afdc29684a86371c9817b8adc12",
+      "fonts/OFL.txt": "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00",
+      "lib.typ": "4444fc852b228b9c4058a8cef63464d226d1be9c76dda5d5f684308a4d47c982",
+      "src/blocks.typ": "ca5ee5d0eff7013c9198a3d024616fdf9518d361d86e3b009560e760c4e6e657",
+      "src/config.typ": "0f2c697f6565be25956f1e553606efeb079da181aca1b1d799f99ab315d6085b",
+      "src/index.typ": "cbe56c704c345bfbea9c3b8138f5cad560020b42af76552045f022f861b8c91d",
+      "src/knobs.typ": "9cf9a354b9c6763450f01b34d730126f079aec7e5e554f511af543211aea1fba",
+      "src/markup.typ": "bbb39c6af729a77948a47d2de226bf824eaecb828c36f5cac68b22fd9116f02a",
+      "src/maths.typ": "b237d508e305af0cf3af59823d0cbe30ded976a28731cbbfaa48858ffbafe6e9",
+      "src/media.typ": "0d4ff3d746905b44335cbeb3e897c470cb89bc07a6fb5b1e2340e1deaad99b46",
+      "src/palette.typ": "194f780061efb3272fbc42b2b1e42c2990831658c743ec84c67ac5091ed59931",
+      "src/readability.typ": "860ddd2478d92d8d627d759f70532fe41789b93628955b8eea3fac7aa2e223af",
+      "src/structure.typ": "da3c3afb6dccd8d404bd2c334c7cea00c11fa939f4ea5493620639f0037ba002",
+      "src/tables.typ": "4746310221038ffbe229b19d3117b0b34cd65271577ec700d3149c25dccf9bc0",
+      "typst.toml": "a203eb85f5e6b3bdd00e97edab4daac4bec0b89f777b60b2ca8f69c372bb8cb8"
+    }
+  },
+  "compilerAsset": {
+    "name": "typst-x86_64-unknown-linux-musl.tar.xz",
+    "sha256": "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c"
+  },
+  "onlinePackages": []
+}

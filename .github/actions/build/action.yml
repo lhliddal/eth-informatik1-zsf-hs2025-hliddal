@@ -1,0 +1,46 @@
+name: Build and check Typst ZSF
+description: Install the pinned compiler and build from the contained package.
+inputs:
+  release-id:
+    description: Release identity embedded in the PDF.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify compiler and package lock
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PYTHON'
+        import hashlib, json, re, subprocess
+        from pathlib import Path
+        paths = subprocess.check_output(['git', 'log', 'HEAD', '--format=', '--name-only'], text=True).splitlines()
+        paths += subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+        blocked = re.compile(r'(^|/)(AGENTS\.md|CLAUDE\.md|README\.local\.md|SOURCES\.md|CONTENT_AUDIT\.md|ProfessorZSF\.pdf|tests|tools|scripts|rules|_originals|scratch|_scratch|Backups|\.agents|\.claude|\.cursor)(/|$)')
+        assert not any(blocked.search(p) for p in paths), 'Local internals found in publication history'
+        lock = json.loads(Path('.github/zsf-build.json').read_text())
+        assert lock['engine'] == 'typst'
+        package = Path(lock['package']['path'])
+        actual = {str(p.relative_to(package)): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in package.rglob('*') if p.is_file()}
+        assert actual == lock['package']['files'], 'Package snapshot differs from lock'
+        PYTHON
+        version=$(jq -r '.typstVersion' .github/zsf-build.json)
+        asset=$(jq -r '.compilerAsset.name' .github/zsf-build.json)
+        digest=$(jq -r '.compilerAsset.sha256' .github/zsf-build.json)
+        curl --fail --location --silent --show-error \
+          "https://github.com/typst/typst/releases/download/v$version/$asset" -o "$RUNNER_TEMP/$asset"
+        printf '%s  %s\n' "$digest" "$RUNNER_TEMP/$asset" | sha256sum --check
+        mkdir -p "$RUNNER_TEMP/typst"
+        tar -xJf "$RUNNER_TEMP/$asset" --strip-components=1 -C "$RUNNER_TEMP/typst"
+        echo "$RUNNER_TEMP/typst" >> "$GITHUB_PATH"
+        sudo apt-get update
+        sudo apt-get install -y poppler-utils
+    - name: Build and verify PDF
+      shell: bash
+      env:
+        RELEASE_ID: ${{ inputs.release-id }}
+      run: |
+        set -euo pipefail
+        make RELEASE_ID="$RELEASE_ID" check
+        make release-proof

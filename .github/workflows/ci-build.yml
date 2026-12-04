@@ -1,0 +1,23 @@
+name: CI Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/build
+        with:
+          release-id: DEV-CI
+      - uses: actions/upload-artifact@v4
+        with:
+          name: informatik1-hs2025-pdf
+          path: info1_hs2025_hliddal.pdf
+          retention-days: 14

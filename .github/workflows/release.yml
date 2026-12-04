@@ -1,0 +1,59 @@
+name: Release PDF
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: SemVer-Komponente
+        required: true
+        default: patch
+        type: choice
+        options: [patch, minor, major]
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate public archive metadata
+        run: |
+          set -euo pipefail
+          jq -e '.schemaVersion == 1 and .kind == "zsf" and .status == "archive" and
+            .githubRepository == env.GITHUB_REPOSITORY and
+            (.pdfFilename | test("^[a-z0-9_]+[.]pdf$"))' .github/zsf-publish.json >/dev/null
+          test "$(jq -r '.pdfFilename' .github/zsf-publish.json)" = "$(make -s print-pdf-basename).pdf"
+      - name: Determine release version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          latest=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-version:refname | sed -n '1p')
+          if [[ -z "$latest" ]]; then latest=$(jq -r '.releaseBaseline' .github/zsf-publish.json); fi
+          [[ "$latest" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]
+          major=${BASH_REMATCH[1]}; minor=${BASH_REMATCH[2]}; patch=${BASH_REMATCH[3]}
+          case "$BUMP" in
+            patch) patch=$((patch + 1));;
+            minor) minor=$((minor + 1)); patch=0;;
+            major) major=$((major + 1)); minor=0; patch=0;;
+            *) exit 2;;
+          esac
+          echo "tag=v$major.$minor.$patch" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/build
+        with:
+          release-id: ${{ steps.version.outputs.tag }}
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          pdf=$(jq -r '.pdfFilename' .github/zsf-publish.json)
+          gh release create "$RELEASE_TAG" "$pdf" build/main.pdf.sha256 \
+            --target "$GITHUB_SHA" --title "$RELEASE_TAG" --generate-notes

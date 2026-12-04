@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "informatik1-hs2025",
+  "kind": "zsf",
+  "title": "Informatik I",
+  "semesterCode": "hs2025",
+  "semesterLabel": "HS 2025",
+  "status": "archive",
+  "githubRepository": "lhliddal/eth-informatik1-zsf-hs2025-hliddal",
+  "pdfFilename": "info1_hs2025_hliddal.pdf",
+  "presentation": {
+    "drawingNumber": "IN I · HS25",
+    "description": "Informatik I mit C++-Beispielen, Algorithmen, Datenstrukturen und ASCII-Tabelle.",
+    "stage": "layout-final",
+    "diagram": "informatics"
+  },
+  "releaseBaseline": "v0.0.0"
+}
