@@ -8,8 +8,8 @@
     "path": "vendor/packages/local/zsf/0.1.0",
     "sourceRepository": "lhliddal/zsf-template-typst-hliddal",
     "localSourceCommit": "c922a5fdd9ebca52c67d4c02c54b31c8913b9a4e",
-    "localSourceNote": "Basis-Commit des lokalen Typst-Templates. Massgeblich für diesen Snapshot sind die enthaltenen Dateien und Prüfsummen. lib.typ, src/blocks.typ und src/tables.typ enthalten lokale Änderungen gegenüber dem Basis-Commit; Lizenzdateien sind enthalten. Der Snapshot enthält zudem die Informatik-I-Korrektur, die Codebeschriftungen mit ihrem Block zusammenhält.",
-    "localSourceContentSha256": "3ffed9ce73a53f0bb531426f40cccf157d494bd0ccb9bac73688710605f8d5f5",
+    "localSourceNote": "Basis-Commit des lokalen Typst-Templates. Massgeblich für diesen Snapshot sind die enthaltenen Dateien und Prüfsummen. lib.typ, src/blocks.typ und src/tables.typ enthalten lokale Änderungen gegenüber dem Basis-Commit; Lizenzdateien sind enthalten. Der Snapshot enthält zudem die Informatik-I-Korrektur, die Codebeschriftungen mit ihrem Block zusammenhält. Die Korrektur der vertikalen Schriftgrenzen stammt aus dem lokalen Typst-Template. Die Prüfsummen beschreiben den tatsächlich eingebundenen Snapshot.",
+    "localSourceContentSha256": "0ab5d6d26b58bc021df304072e103978a65885eab85884c2c4c54fec0e63f34e",
     "files": {
       "LICENSE": "1c7e8d864a1d626e5eafe4b72600a4c57213be9bb8edd09c25f83771a19753ba",
       "fonts/Carlito-Bold-LICENSE.txt": "3ed96b241ab0b8d48f784c5034eae54ff93101be2e89a46b242def94842b4757",
@@ -24,7 +24,7 @@
       "fonts/NewCMSansMath-Regular.otf": "fa7d51ada8095becb75fd61a855926fdcbf73afdc29684a86371c9817b8adc12",
       "fonts/OFL.txt": "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00",
       "lib.typ": "4444fc852b228b9c4058a8cef63464d226d1be9c76dda5d5f684308a4d47c982",
-      "src/blocks.typ": "55d038bdeda67ecf9674d16f5e345c9e7a145e9ea5edf6bd1a006add34880370",
+      "src/blocks.typ": "4aab3e8b38dd1aaedd6c1e2f147f005d81b928ad5b209100b9587335caf8926b",
       "src/config.typ": "0f2c697f6565be25956f1e553606efeb079da181aca1b1d799f99ab315d6085b",
       "src/index.typ": "cbe56c704c345bfbea9c3b8138f5cad560020b42af76552045f022f861b8c91d",
       "src/knobs.typ": "9cf9a354b9c6763450f01b34d730126f079aec7e5e554f511af543211aea1fba",
@@ -34,7 +34,7 @@
       "src/palette.typ": "194f780061efb3272fbc42b2b1e42c2990831658c743ec84c67ac5091ed59931",
       "src/readability.typ": "860ddd2478d92d8d627d759f70532fe41789b93628955b8eea3fac7aa2e223af",
       "src/structure.typ": "da3c3afb6dccd8d404bd2c334c7cea00c11fa939f4ea5493620639f0037ba002",
-      "src/tables.typ": "4746310221038ffbe229b19d3117b0b34cd65271577ec700d3149c25dccf9bc0",
+      "src/tables.typ": "8129e17860a0c08844e1c90f8370447950ab901bcf603e87141b039196e33d6e",
       "typst.toml": "a203eb85f5e6b3bdd00e97edab4daac4bec0b89f777b60b2ca8f69c372bb8cb8"
     }
   },

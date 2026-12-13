@@ -1,7 +1,5 @@
 #import "@local/zsf:0.1.0": *
 
-#newcol()
-
 = STL ALGORITHMS & TOOLS (PVK) <ch:stl-algorithms>
 #idx("STL-Algorithmen")
 
